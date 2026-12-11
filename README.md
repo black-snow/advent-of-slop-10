@@ -1,32 +1,43 @@
-# My Advent of AI Slop entry
+# Pigchestra
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+A squeaky-toy animal orchestra, made for [Advent of AI Slop](https://advent-of-slop.quesma.com) day 10. Play pigs,
+chickens, rats, wolves, cows, cats, ducks and frogs from your keyboard — hold a key and the squeak sustains, the
+longer you hold it the longer it squeaks. Record what you play, loop it, and layer up to three lanes with reverb and
+drive.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+## Playing
 
-## Publishing
+| Keys | What |
+| --- | --- |
+| `A` `S` `D` `F` `V` | The pigs — the lead instrument, five pitches low to high |
+| `B` `H` `J` `K` `L` `N` `U` | The animals — one squeak each |
+| `Space` | Play / stop the loops |
+| `1` `2` `3` | Mute / unmute a lane |
+| `Shift` + `1` `2` `3` | Record, or overdub over, that lane |
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+Hold a key — or press and hold a card — to play. Record a pass on a lane, press record again and it becomes a loop;
+record over a loop to overdub. Every card also works with a click or tap.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+## Sound
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+No audio files. Every animal is synthesised live with the Web Audio API: an oscillator or noise recipe per species
+through a shaped filter, a tremolo and an envelope that sustains while held. The master chain adds a crossfaded
+drive and a generated-impulse reverb.
 
-## More
+## Made with
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+- **Model:** `splash/unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS`
+- **Agent:** omp, in one build session (design grilled with the user first, then implemented).
+- **Tokens:** not tracked for this session.
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Sources
+
+None. All sound is synthesised in the browser and all artwork is hand-built SVG in `src/animals.ts`.
+
+## Commands
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm build    # typecheck and build to dist/
 ```
